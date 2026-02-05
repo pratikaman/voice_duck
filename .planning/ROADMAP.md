@@ -1,0 +1,76 @@
+# Roadmap: Mute Bitch
+
+## Overview
+
+Mute Bitch delivers automatic volume ducking when someone talks to you in 3 phases: first establishing the menu bar app shell with settings, then implementing smooth volume control with transitions and restoration logic, and finally integrating speech detection via VAD to wire it all together. Each phase delivers testable value, with Phase 2 enabling manual trigger testing before detection exists.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: App Shell & Settings** - Menu bar app with toggle, settings panel, and duck level configuration
+- [ ] **Phase 2: Volume Control** - Smooth fade transitions and automatic restoration after speech stops
+- [ ] **Phase 3: Speech Detection** - VAD integration with microphone permissions, wired to volume ducking
+
+## Phase Details
+
+### Phase 1: App Shell & Settings
+**Goal**: User has a functional menu bar app they can toggle and configure
+**Depends on**: Nothing (first phase)
+**Requirements**: UI-01, UI-02, UI-03, VOL-01
+**Success Criteria** (what must be TRUE):
+  1. App icon appears in macOS menu bar showing enabled/disabled state
+  2. User can click menu bar icon to toggle detection on/off
+  3. User can open settings panel from menu bar
+  4. User can adjust duck level via slider (slider saves preference)
+**Plans**: TBD (1-2 plans)
+
+Plans:
+- [ ] 01-01: App shell and menu bar integration
+- [ ] 01-02: Settings panel with duck level slider
+
+### Phase 2: Volume Control
+**Goal**: App can duck system volume smoothly and restore it reliably
+**Depends on**: Phase 1
+**Requirements**: VOL-02, VOL-03
+**Success Criteria** (what must be TRUE):
+  1. Volume changes use smooth fade transitions (not abrupt jumps)
+  2. Volume automatically restores 3 seconds after trigger stops
+  3. Manual "test duck" button demonstrates the fade behavior
+**Plans**: TBD (1-2 plans)
+
+Plans:
+- [ ] 02-01: Volume controller with ISSoundAdditions and fade transitions
+- [ ] 02-02: Restoration logic with 3-second delay and manual test trigger
+
+### Phase 3: Speech Detection
+**Goal**: App automatically detects speech and triggers volume ducking
+**Depends on**: Phase 2
+**Requirements**: DET-01, DET-02
+**Success Criteria** (what must be TRUE):
+  1. App requests microphone permission on first launch
+  2. App handles microphone permission denial gracefully (shows status, doesn't crash)
+  3. App detects human speech via microphone using VAD
+  4. Speech detection triggers volume ducking automatically
+  5. Full loop works: speech detected -> volume ducks -> speech stops -> volume restores
+**Plans**: TBD (1-3 plans)
+
+Plans:
+- [ ] 03-01: Microphone permissions and audio capture setup
+- [ ] 03-02: VAD integration with FluidAudio
+- [ ] 03-03: Wire detection to volume ducking (full loop)
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 -> 2 -> 3
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. App Shell & Settings | 0/2 | Not started | - |
+| 2. Volume Control | 0/2 | Not started | - |
+| 3. Speech Detection | 0/3 | Not started | - |
