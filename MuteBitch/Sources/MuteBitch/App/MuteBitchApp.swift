@@ -7,18 +7,19 @@ import SettingsAccess
 @main
 struct MuteBitchApp: App {
     @State private var appState = AppState()
+    @State private var volumeController = VolumeController()
 
     var body: some Scene {
         MenuBarExtra(
             "Mute Bitch",
             systemImage: appState.isEnabled ? "waveform.circle.fill" : "waveform.circle"
         ) {
-            MenuBarContentView(appState: appState)
+            MenuBarContentView(appState: appState, volumeController: volumeController)
         }
         .menuBarExtraStyle(.window)
 
         Settings {
-            SettingsView(appState: appState)
+            SettingsView(appState: appState, volumeController: volumeController)
         }
     }
 }
