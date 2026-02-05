@@ -13,13 +13,19 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/orchetect/SettingsAccess", from: "2.1.0"),
-        .package(url: "https://github.com/InerziaSoft/ISSoundAdditions", from: "2.0.1")
+        .package(url: "https://github.com/InerziaSoft/ISSoundAdditions", from: "2.0.1"),
+        .package(url: "https://github.com/FluidInference/FluidAudio.git", from: "0.12.0")
     ],
     targets: [
         .executableTarget(
             name: "MuteBitch",
-            dependencies: ["SettingsAccess", "ISSoundAdditions"],
-            path: "Sources/MuteBitch"
+            dependencies: [
+                "SettingsAccess",
+                "ISSoundAdditions",
+                .product(name: "FluidAudio", package: "FluidAudio")
+            ],
+            path: "Sources/MuteBitch",
+            exclude: ["Info.plist"]
         )
     ]
 )

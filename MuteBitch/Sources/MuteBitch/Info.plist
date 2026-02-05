@@ -5,5 +5,8 @@
     <!-- Hide from Dock (menu bar only app) -->
     <key>LSUIElement</key>
     <true/>
+    <!-- Microphone access for speech detection -->
+    <key>NSMicrophoneUsageDescription</key>
+    <string>MuteBitch needs microphone access to detect when someone is talking to you and automatically lower your Mac's volume.</string>
 </dict>
 </plist>
