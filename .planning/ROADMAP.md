@@ -41,11 +41,11 @@ Plans:
   1. Volume changes use smooth fade transitions (not abrupt jumps)
   2. Volume automatically restores 3 seconds after trigger stops
   3. Manual "test duck" button demonstrates the fade behavior
-**Plans**: TBD (1-2 plans)
+**Plans**: 2 plans
 
 Plans:
-- [ ] 02-01: Volume controller with ISSoundAdditions and fade transitions
-- [ ] 02-02: Restoration logic with 3-second delay and manual test trigger
+- [ ] 02-01-PLAN.md — VolumeController with ISSoundAdditions and fade transitions
+- [ ] 02-02-PLAN.md — Wire controller to app, add Test Duck button with verification
 
 ### Phase 3: Speech Detection
 **Goal**: App automatically detects speech and triggers volume ducking
@@ -72,5 +72,5 @@ Phases execute in numeric order: 1 -> 2 -> 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. App Shell & Settings | 2/2 | Complete ✓ | 2025-02-05 |
-| 2. Volume Control | 0/2 | Not started | - |
+| 2. Volume Control | 0/2 | Ready | - |
 | 3. Speech Detection | 0/3 | Not started | - |
