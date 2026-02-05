@@ -6,6 +6,7 @@ import SettingsAccess
 /// Provides toggle to enable/disable detection, settings access, and quit button.
 struct MenuBarContentView: View {
     @Bindable var appState: AppState
+    var volumeController: VolumeController
     @Environment(\.openSettingsLegacy) private var openSettingsLegacy
 
     var body: some View {
