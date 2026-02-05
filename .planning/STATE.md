@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2025-02-05)
 
 **Core value:** Hear people when they talk to you without removing headphones or manually adjusting volume
-**Current focus:** Phase 3 - Speech Detection (in progress)
+**Current focus:** PROJECT COMPLETE
 
 ## Current Position
 
-Phase: 3 of 3 (Speech Detection)
-Plan: 1 of 2 complete in Phase 3
-Status: In progress
-Last activity: 2026-02-05 - Completed 03-01-PLAN.md
+Phase: 3 of 3 (Speech Detection) - COMPLETE
+Plan: 2 of 2 complete in Phase 3
+Status: PROJECT COMPLETE
+Last activity: 2026-02-05 - Completed 03-02-PLAN.md
 
-Progress: [████████░░] 83%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
-- Average duration: 2.8 min
-- Total execution time: 15 min
+- Total plans completed: 6
+- Average duration: 3.2 min
+- Total execution time: 20 min
 
 **By Phase:**
 
@@ -29,10 +29,10 @@ Progress: [████████░░] 83%
 |-------|-------|-------|----------|
 | 1 - App Shell | 2/2 | 5 min | 2.5 min |
 | 2 - Volume Control | 2/2 | 6 min | 3 min |
-| 3 - Speech Detection | 1/2 | 4 min | 4 min |
+| 3 - Speech Detection | 2/2 | 9 min | 4.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-02 (3 min), 02-01 (2 min), 02-02 (4 min), 03-01 (4 min)
+- Last 5 plans: 02-01 (2 min), 02-02 (4 min), 03-01 (4 min), 03-02 (5 min)
 - Trend: Consistent
 
 *Updated after each plan completion*
@@ -42,7 +42,7 @@ Progress: [████████░░] 83%
 ### Decisions
 
 Decisions are logged in PROJECT.md Key Decisions table.
-Recent decisions affecting current work:
+All decisions affecting this project:
 
 - Swift Package Manager over Xcode project for simpler builds
 - macOS 14+ target for @Observable support
@@ -56,6 +56,8 @@ Recent decisions affecting current work:
 - FluidAudio for VAD (Silero model, Neural Engine optimized)
 - VAD threshold 0.5 as starting sensitivity
 - Info.plist excluded from SwiftPM resources (limitation)
+- Lifecycle management in MenuBarContentView via .task and .onChange
+- cancelRestore() on speech start for continuous speech handling
 
 ### Pending Todos
 
@@ -68,36 +70,48 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-05
-Stopped at: Completed 03-01-PLAN.md - Speech Detection Foundation
+Stopped at: PROJECT COMPLETE - All phases delivered
 Resume file: None
 
-## Phase 2 Complete
+## Project Complete
 
-All plans complete:
+All phases delivered:
+
+### Phase 1: App Shell & Settings
+1. [x] 01-01: App shell, menu bar integration, toggle
+2. [x] 01-02: Settings panel with duck level slider
+
+### Phase 2: Volume Control
 1. [x] 02-01: VolumeController with fade algorithm
 2. [x] 02-02: Test Duck Integration (user verified)
 
-VolumeController API ready for Phase 3:
-- duck(to: Float) - fade to target volume
-- scheduleRestore() - debounced 3s restore
-- cancelRestore() - cancel pending restore
-- currentVolume, isDucked - observable state
-- Test Duck button verified smooth fade behavior
+### Phase 3: Speech Detection
+1. [x] 03-01: Speech Detection Foundation (FluidAudio, MicrophoneManager, SpeechDetector)
+2. [x] 03-02: Complete Integration (wiring, UI, user verified)
 
-## Phase 3 In Progress
+## What Was Built
 
-Plan 03-01 complete:
-1. [x] 03-01: Speech Detection Foundation
-   - FluidAudio 0.12.0 dependency added
-   - MicrophoneManager for permission + audio capture
-   - SpeechDetector with VAD integration
-   - NSMicrophoneUsageDescription in Info.plist
+**Mute Bitch** - A macOS menu bar app that automatically ducks system volume when someone talks to you.
 
-Next: 03-02 - Wire SpeechDetector to VolumeController
+**Core features:**
+- Menu bar presence with enable/disable toggle
+- Smooth volume fade transitions (not jarring jumps)
+- VAD-based speech detection (Silero model via FluidAudio)
+- Automatic 3-second debounced restore after speech stops
+- Configurable duck level (0-100%)
+- Microphone permission handling with graceful denial UI
 
-SpeechDetector API ready for wiring:
-- requestPermission() - async permission request
-- start() - begin speech detection
-- stop() - stop detection
-- isSpeechDetected - observable state
-- permissionStatus - microphone permission state
+**Tech stack:**
+- Swift 6 with strict concurrency
+- SwiftUI with @Observable pattern
+- SwiftPM for dependency management
+- FluidAudio 0.12.0 for VAD
+- ISSoundAdditions for system volume control
+- SettingsAccess for settings window
+
+**To run:**
+```bash
+cd MuteBitch
+swift build
+.build/debug/MuteBitch
+```

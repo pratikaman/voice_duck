@@ -12,9 +12,9 @@ Mute Bitch delivers automatic volume ducking when someone talks to you in 3 phas
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [x] **Phase 1: App Shell & Settings** - Menu bar app with toggle, settings panel, and duck level configuration ✓
-- [x] **Phase 2: Volume Control** - Smooth fade transitions and automatic restoration after speech stops ✓
-- [ ] **Phase 3: Speech Detection** - VAD integration with microphone permissions, wired to volume ducking
+- [x] **Phase 1: App Shell & Settings** - Menu bar app with toggle, settings panel, and duck level configuration
+- [x] **Phase 2: Volume Control** - Smooth fade transitions and automatic restoration after speech stops
+- [x] **Phase 3: Speech Detection** - VAD integration with microphone permissions, wired to volume ducking
 
 ## Phase Details
 
@@ -30,8 +30,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 2 plans
 
 Plans:
-- [x] 01-01-PLAN.md — App shell, menu bar integration, toggle, and state management ✓
-- [x] 01-02-PLAN.md — Settings panel with duck level slider ✓
+- [x] 01-01-PLAN.md — App shell, menu bar integration, toggle, and state management
+- [x] 01-02-PLAN.md — Settings panel with duck level slider
 
 ### Phase 2: Volume Control
 **Goal**: App can duck system volume smoothly and restore it reliably
@@ -44,8 +44,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [x] 02-01-PLAN.md — VolumeController with ISSoundAdditions and fade transitions ✓
-- [x] 02-02-PLAN.md — Wire controller to app, add Test Duck button with verification ✓
+- [x] 02-01-PLAN.md — VolumeController with ISSoundAdditions and fade transitions
+- [x] 02-02-PLAN.md — Wire controller to app, add Test Duck button with verification
 
 ### Phase 3: Speech Detection
 **Goal**: App automatically detects speech and triggers volume ducking
@@ -57,12 +57,11 @@ Plans:
   3. App detects human speech via microphone using VAD
   4. Speech detection triggers volume ducking automatically
   5. Full loop works: speech detected -> volume ducks -> speech stops -> volume restores
-**Plans**: TBD (1-3 plans)
+**Plans**: 2 plans
 
 Plans:
-- [ ] 03-01: Microphone permissions and audio capture setup
-- [ ] 03-02: VAD integration with FluidAudio
-- [ ] 03-03: Wire detection to volume ducking (full loop)
+- [x] 03-01-PLAN.md — FluidAudio dependency, MicrophoneManager, and SpeechDetector foundation
+- [x] 03-02-PLAN.md — Wire SpeechDetector to VolumeController, UI updates, human verification
 
 ## Progress
 
@@ -71,6 +70,6 @@ Phases execute in numeric order: 1 -> 2 -> 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. App Shell & Settings | 2/2 | Complete ✓ | 2025-02-05 |
-| 2. Volume Control | 2/2 | Complete ✓ | 2026-02-05 |
-| 3. Speech Detection | 0/3 | Ready | - |
+| 1. App Shell & Settings | 2/2 | Complete | 2025-02-05 |
+| 2. Volume Control | 2/2 | Complete | 2026-02-05 |
+| 3. Speech Detection | 2/2 | Complete | 2026-02-05 |
