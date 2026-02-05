@@ -5,32 +5,33 @@
 See: .planning/PROJECT.md (updated 2025-02-05)
 
 **Core value:** Hear people when they talk to you without removing headphones or manually adjusting volume
-**Current focus:** Phase 1 Complete - Ready for Phase 2
+**Current focus:** Phase 2 - Volume Control (in progress)
 
 ## Current Position
 
-Phase: 1 of 3 (App Shell & Settings) - COMPLETE
-Plan: 2 of 2 in current phase
-Status: Phase complete
-Last activity: 2026-02-05 - Completed 01-02-PLAN.md (Settings panel with duck level slider)
+Phase: 2 of 3 (Volume Control)
+Plan: 1 of 3 in current phase
+Status: In progress
+Last activity: 2026-02-05 - Completed 02-01-PLAN.md (VolumeController with fade algorithm)
 
-Progress: [██░░░░░░░░] 29%
+Progress: [███░░░░░░░] 43%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 2.5 min
-- Total execution time: 5 min
+- Total plans completed: 3
+- Average duration: 2.3 min
+- Total execution time: 7 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1 - App Shell | 2/2 | 5 min | 2.5 min |
+| 2 - Volume Control | 1/3 | 2 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (2 min), 01-02 (3 min)
+- Last 5 plans: 01-01 (2 min), 01-02 (3 min), 02-01 (2 min)
 - Trend: Consistent
 
 *Updated after each plan completion*
@@ -47,6 +48,9 @@ Recent decisions affecting current work:
 - SettingsAccess library for reliable settings scene access
 - 5% slider increments for duck level granularity
 - Form with .formStyle(.grouped) for macOS settings appearance
+- Task-based fade over Timer for Swift 6 concurrency safety
+- 30 FPS animation rate for smooth volume transitions
+- @MainActor isolation for audio controllers
 
 ### Pending Todos
 
@@ -59,15 +63,18 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-05
-Stopped at: Completed 01-02-PLAN.md - Phase 1 complete
+Stopped at: Completed 02-01-PLAN.md - VolumeController foundation
 Resume file: None
 
-## Phase 1 Completion Status
+## Phase 2 Progress
 
-All Phase 1 success criteria met:
-1. App icon appears in macOS menu bar showing enabled/disabled state
-2. User can click menu bar icon to toggle detection on/off
-3. User can open settings panel from menu bar
-4. User can adjust duck level via slider (slider saves preference)
+Plan 1 of 3 complete:
+1. [x] 02-01: VolumeController with fade algorithm
+2. [ ] 02-02: Speech detection (pending)
+3. [ ] 02-03: Integration (pending)
 
-Ready for Phase 2: Volume Control
+VolumeController API ready:
+- duck(to: Float) - fade to target volume
+- scheduleRestore() - debounced 3s restore
+- cancelRestore() - cancel pending restore
+- currentVolume, isDucked - observable state
