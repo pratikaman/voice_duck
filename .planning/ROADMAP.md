@@ -13,7 +13,7 @@ Mute Bitch delivers automatic volume ducking when someone talks to you in 3 phas
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: App Shell & Settings** - Menu bar app with toggle, settings panel, and duck level configuration ✓
-- [ ] **Phase 2: Volume Control** - Smooth fade transitions and automatic restoration after speech stops
+- [x] **Phase 2: Volume Control** - Smooth fade transitions and automatic restoration after speech stops ✓
 - [ ] **Phase 3: Speech Detection** - VAD integration with microphone permissions, wired to volume ducking
 
 ## Phase Details
@@ -44,8 +44,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — VolumeController with ISSoundAdditions and fade transitions
-- [ ] 02-02-PLAN.md — Wire controller to app, add Test Duck button with verification
+- [x] 02-01-PLAN.md — VolumeController with ISSoundAdditions and fade transitions ✓
+- [x] 02-02-PLAN.md — Wire controller to app, add Test Duck button with verification ✓
 
 ### Phase 3: Speech Detection
 **Goal**: App automatically detects speech and triggers volume ducking
@@ -72,5 +72,5 @@ Phases execute in numeric order: 1 -> 2 -> 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. App Shell & Settings | 2/2 | Complete ✓ | 2025-02-05 |
-| 2. Volume Control | 0/2 | Ready | - |
-| 3. Speech Detection | 0/3 | Not started | - |
+| 2. Volume Control | 2/2 | Complete ✓ | 2026-02-05 |
+| 3. Speech Detection | 0/3 | Ready | - |

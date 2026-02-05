@@ -16,8 +16,8 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Volume Control
 
 - [x] **VOL-01**: User can set duck level via slider (default ~20%)
-- [ ] **VOL-02**: Volume changes use smooth fade transitions
-- [ ] **VOL-03**: Volume restores automatically 3 seconds after speech stops
+- [x] **VOL-02**: Volume changes use smooth fade transitions
+- [x] **VOL-03**: Volume restores automatically 3 seconds after speech stops
 
 ### Speech Detection
 
@@ -64,8 +64,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UI-02 | Phase 1 | Complete |
 | UI-03 | Phase 1 | Complete |
 | VOL-01 | Phase 1 | Complete |
-| VOL-02 | Phase 2 | Pending |
-| VOL-03 | Phase 2 | Pending |
+| VOL-02 | Phase 2 | Complete |
+| VOL-03 | Phase 2 | Complete |
 | DET-01 | Phase 3 | Pending |
 | DET-02 | Phase 3 | Pending |
 
