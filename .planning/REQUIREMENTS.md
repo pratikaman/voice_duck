@@ -21,8 +21,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Speech Detection
 
-- [ ] **DET-01**: App detects human speech via Mac microphone
-- [ ] **DET-02**: App requests microphone permission and handles denial gracefully
+- [x] **DET-01**: App detects human speech via Mac microphone
+- [x] **DET-02**: App requests microphone permission and handles denial gracefully
 
 ## v2 Requirements
 
@@ -66,14 +66,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 | VOL-01 | Phase 1 | Complete |
 | VOL-02 | Phase 2 | Complete |
 | VOL-03 | Phase 2 | Complete |
-| DET-01 | Phase 3 | Pending |
-| DET-02 | Phase 3 | Pending |
+| DET-01 | Phase 3 | Complete |
+| DET-02 | Phase 3 | Complete |
 
 **Coverage:**
 - v1 requirements: 8 total
 - Mapped to phases: 8
 - Unmapped: 0
+- Complete: 8/8 ✓
 
 ---
 *Requirements defined: 2025-02-05*
-*Last updated: 2025-02-05 after Phase 1 completion*
+*Last updated: 2026-02-05 after Phase 3 completion*
