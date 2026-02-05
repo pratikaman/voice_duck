@@ -1,0 +1,24 @@
+{
+  "originHash" : "c7a857cba24649da056e3378e36f59ed15a6269f6e7ece3364d849de9e038aa0",
+  "pins" : [
+    {
+      "identity" : "issoundadditions",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/InerziaSoft/ISSoundAdditions",
+      "state" : {
+        "revision" : "4b555f0354e6c280917bae8a598a258efe87ab98",
+        "version" : "2.0.1"
+      }
+    },
+    {
+      "identity" : "settingsaccess",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/orchetect/SettingsAccess",
+      "state" : {
+        "revision" : "08e80c35501f273afa2f5d6f737429bbe395ff81",
+        "version" : "2.1.0"
+      }
+    }
+  ],
+  "version" : 3
+}
