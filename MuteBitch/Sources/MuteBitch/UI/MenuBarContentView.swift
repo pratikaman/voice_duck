@@ -5,12 +5,14 @@ import AppKit
 /// The dropdown menu content for the menu bar icon.
 ///
 /// Provides status indicator, toggle to enable/disable detection, settings access, and quit button.
-/// Handles speech detection lifecycle and wires detection events to volume ducking.
 struct MenuBarContentView: View {
-    @Bindable var appState: AppState
-    var volumeController: VolumeController
-    var speechDetector: SpeechDetector
+    var coordinator: AppCoordinator
     @Environment(\.openSettingsLegacy) private var openSettingsLegacy
+
+    private var appState: AppState { coordinator.appState }
+    private var speechDetector: SpeechDetector { coordinator.speechDetector }
+    private var volumeController: VolumeController { coordinator.volumeController }
+    private var audioOutputMonitor: AudioOutputMonitor { coordinator.audioOutputMonitor }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -26,9 +28,17 @@ struct MenuBarContentView: View {
             Divider()
 
             // Enable/disable toggle
-            Toggle("Detection Enabled", isOn: $appState.isEnabled)
-                .toggleStyle(.switch)
-                .disabled(speechDetector.permissionStatus == .denied)
+            Toggle("Detection Enabled", isOn: Binding(
+                get: { appState.isEnabled },
+                set: { newValue in
+                    appState.isEnabled = newValue
+                    Task {
+                        await coordinator.updateDetectionState()
+                    }
+                }
+            ))
+            .toggleStyle(.switch)
+            .disabled(speechDetector.permissionStatus == .denied)
 
             // Permission warning if denied
             if speechDetector.permissionStatus == .denied {
@@ -42,6 +52,16 @@ struct MenuBarContentView: View {
                     openMicrophonePrivacySettings()
                 }
                 .font(.caption)
+            }
+
+            // Headphone status
+            if appState.isEnabled && !audioOutputMonitor.isHeadphonesConnected {
+                HStack {
+                    Image(systemName: "headphones")
+                        .foregroundStyle(.orange)
+                    Text("Connect headphones to enable")
+                        .font(.caption)
+                }
             }
 
             Divider()
@@ -61,32 +81,9 @@ struct MenuBarContentView: View {
         .padding()
         .frame(width: 200)
         .openSettingsAccess()
-        // Lifecycle management
-        .task {
-            // Request permission on first launch
-            if speechDetector.permissionStatus == .notDetermined {
-                _ = await speechDetector.requestPermission()
-            }
-            // Start detection if enabled and permission granted
-            if appState.isEnabled && speechDetector.permissionStatus == .granted {
-                try? await speechDetector.start()
-            }
-        }
-        .onChange(of: appState.isEnabled) { _, isEnabled in
+        .onChange(of: audioOutputMonitor.isHeadphonesConnected) { _, _ in
             Task {
-                if isEnabled && speechDetector.permissionStatus == .granted {
-                    try? await speechDetector.start()
-                } else {
-                    speechDetector.stop()
-                }
-            }
-        }
-        .onChange(of: speechDetector.isSpeechDetected) { _, isSpeechDetected in
-            if isSpeechDetected {
-                volumeController.cancelRestore()  // Cancel pending restore
-                volumeController.duck(to: Float(appState.duckLevel))
-            } else {
-                volumeController.scheduleRestore()  // Debounced 3s restore
+                await coordinator.updateDetectionState()
             }
         }
     }
@@ -94,6 +91,8 @@ struct MenuBarContentView: View {
     private var statusColor: Color {
         if speechDetector.permissionStatus == .denied {
             return .yellow
+        } else if appState.isEnabled && !audioOutputMonitor.isHeadphonesConnected {
+            return .orange
         } else if speechDetector.isSpeechDetected {
             return .green
         } else if appState.isEnabled && speechDetector.isRunning {
@@ -106,6 +105,8 @@ struct MenuBarContentView: View {
     private var statusText: String {
         if speechDetector.permissionStatus == .denied {
             return "Permission Denied"
+        } else if appState.isEnabled && !audioOutputMonitor.isHeadphonesConnected {
+            return "Waiting for Headphones"
         } else if speechDetector.isSpeechDetected {
             return "Speech Detected"
         } else if volumeController.isDucked {

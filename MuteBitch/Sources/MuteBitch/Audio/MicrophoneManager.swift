@@ -129,6 +129,11 @@ private final class AudioCaptureHelper: @unchecked Sendable {
         guard let audioEngine else { return }
 
         let inputNode = audioEngine.inputNode
+
+        // Note: Voice processing (setVoiceProcessingEnabled) provides echo cancellation
+        // but also causes macOS to automatically duck other audio, which conflicts with
+        // our volume control. Instead, we rely on headphone-only mode.
+
         let format = inputNode.outputFormat(forBus: 0)
         let bufferSize: AVAudioFrameCount = 4096
 

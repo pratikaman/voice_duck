@@ -37,7 +37,8 @@ final class VolumeController {
     private let fadeDuration: TimeInterval = 0.3
 
     /// Delay before restoring volume after speech stops (debounce period)
-    private let restoreDelay: TimeInterval = 3.0
+    /// Set to 4 seconds to handle natural pauses in longer conversations
+    private let restoreDelay: TimeInterval = 4.0
 
     // MARK: - Initialization
 
@@ -62,11 +63,9 @@ final class VolumeController {
         // Save original volume only if not already ducked
         if !isDucked {
             originalVolume = Sound.output.volume
+            startFade(to: targetVolume)
+            isDucked = true
         }
-
-        // Start fade to ducked volume
-        startFade(to: targetVolume)
-        isDucked = true
     }
 
     /// Schedule volume restoration after speech stops.
@@ -82,16 +81,15 @@ final class VolumeController {
         let targetVolume = originalVolume
 
         // Create new restore task with delay
-        restoreTask = Task { [weak self] in
+        restoreTask = Task { @MainActor [weak self] in
             do {
                 try await Task.sleep(for: .seconds(delay))
 
-                // Check if not cancelled before restoring
-                guard !Task.isCancelled else { return }
+                guard !Task.isCancelled, let self else { return }
 
                 // Restore to original volume
-                self?.startFade(to: targetVolume)
-                self?.isDucked = false
+                self.startFade(to: targetVolume)
+                self.isDucked = false
             } catch {
                 // Task was cancelled - speech resumed, no restore needed
             }
@@ -132,7 +130,7 @@ final class VolumeController {
         let interval = 1.0 / fadeUpdatesPerSecond
 
         // Create fade task
-        fadeTask = Task { [weak self] in
+        fadeTask = Task { @MainActor [weak self] in
             for step in 1...totalSteps {
                 // Check for cancellation
                 guard !Task.isCancelled else { return }

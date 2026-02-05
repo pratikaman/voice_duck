@@ -4,32 +4,22 @@ import SettingsAccess
 /// Main app entry point for Mute Bitch.
 ///
 /// Configures the menu bar icon with dynamic state display and settings scene.
-/// Instantiates core controllers (VolumeController, SpeechDetector) and wires them together.
+/// Uses AppCoordinator to manage all components and ensure initialization at launch.
 @main
 struct MuteBitchApp: App {
-    @State private var appState = AppState()
-    @State private var volumeController = VolumeController()
-    @State private var speechDetector = SpeechDetector()
+    @State private var coordinator = AppCoordinator()
 
     var body: some Scene {
         MenuBarExtra(
             "Mute Bitch",
-            systemImage: appState.isEnabled ? "waveform.circle.fill" : "waveform.circle"
+            systemImage: coordinator.appState.isEnabled ? "waveform.circle.fill" : "waveform.circle"
         ) {
-            MenuBarContentView(
-                appState: appState,
-                volumeController: volumeController,
-                speechDetector: speechDetector
-            )
+            MenuBarContentView(coordinator: coordinator)
         }
         .menuBarExtraStyle(.window)
 
         Settings {
-            SettingsView(
-                appState: appState,
-                volumeController: volumeController,
-                speechDetector: speechDetector
-            )
+            SettingsView(coordinator: coordinator)
         }
     }
 }

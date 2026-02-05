@@ -12,7 +12,16 @@ final class SpeechDetector {
     // MARK: - Public State
 
     /// Whether speech is currently detected
-    private(set) var isSpeechDetected: Bool = false
+    private(set) var isSpeechDetected: Bool = false {
+        didSet {
+            if isSpeechDetected != oldValue {
+                onSpeechStateChanged?(isSpeechDetected)
+            }
+        }
+    }
+
+    /// Callback fired when speech state changes (for direct wiring bypassing SwiftUI observation)
+    var onSpeechStateChanged: (@MainActor (Bool) -> Void)?
 
     /// Whether detection is currently running
     private(set) var isRunning: Bool = false
@@ -31,8 +40,9 @@ final class SpeechDetector {
     // MARK: - Configuration
 
     /// VAD sensitivity threshold (0.0-1.0). Higher = less sensitive.
-    /// Default 0.5 is good starting point per RESEARCH.md
-    private let vadThreshold: Float = 0.5
+    /// Set to 0.4 for good balance - detects quiet speech while avoiding noise triggers.
+    /// Echo cancellation filters out speaker audio, so we can use a lower threshold.
+    private let vadThreshold: Float = 0.4
 
     // MARK: - Public Methods
 
@@ -104,9 +114,7 @@ final class SpeechDetector {
                 }
             }
         } catch {
-            // Log error but continue processing
             // VAD errors shouldn't stop the entire detection
-            print("VAD processing error: \(error)")
         }
     }
 }

@@ -6,16 +6,21 @@ import AppKit
 /// Displays a slider for adjusting the volume level when speech is detected,
 /// microphone permission status, and live detection status.
 struct SettingsView: View {
-    @Bindable var appState: AppState
-    var volumeController: VolumeController
-    var speechDetector: SpeechDetector
+    var coordinator: AppCoordinator
+
+    private var appState: AppState { coordinator.appState }
+    private var speechDetector: SpeechDetector { coordinator.speechDetector }
+    private var volumeController: VolumeController { coordinator.volumeController }
 
     var body: some View {
         Form {
             Section("Volume Control") {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Duck Level: \(Int(appState.duckLevel * 100))%")
-                    Slider(value: $appState.duckLevel, in: 0...1, step: 0.05)
+                    Slider(value: Binding(
+                        get: { appState.duckLevel },
+                        set: { appState.duckLevel = $0 }
+                    ), in: 0...1, step: 0.05)
                     Text("Volume will be reduced to this level when speech is detected")
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -54,12 +59,12 @@ struct SettingsView: View {
                     .disabled(volumeController.isDucked)
 
                     if volumeController.isDucked {
-                        Text("Ducked - restoring in 3s...")
+                        Text("Ducked - restoring in 4s...")
                             .foregroundStyle(.secondary)
                     }
                 }
 
-                Text("Click to test volume fade. Will restore after 3 seconds.")
+                Text("Click to test volume fade. Will restore after 4 seconds.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
