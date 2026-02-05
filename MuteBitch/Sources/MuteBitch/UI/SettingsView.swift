@@ -6,6 +6,7 @@ import SwiftUI
 /// The duck level is bound to AppState and persists via UserDefaults.
 struct SettingsView: View {
     @Bindable var appState: AppState
+    var volumeController: VolumeController
 
     var body: some View {
         Form {
@@ -18,8 +19,28 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 }
             }
+
+            Section("Test") {
+                HStack {
+                    Button("Test Duck") {
+                        // Duck to appState.duckLevel, then schedule restore
+                        volumeController.duck(to: Float(appState.duckLevel))
+                        volumeController.scheduleRestore()
+                    }
+                    .disabled(volumeController.isDucked)
+
+                    if volumeController.isDucked {
+                        Text("Ducked - restoring in 3s...")
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
+                Text("Click to test volume fade. Will restore after 3 seconds.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
         .formStyle(.grouped)
-        .frame(width: 350, height: 150)
+        .frame(width: 350, height: 220)
     }
 }
