@@ -2,14 +2,14 @@ import AVFoundation
 import Foundation
 
 /// Permission status for microphone access.
-enum MicrophonePermissionStatus {
+enum MicrophonePermissionStatus: Sendable {
     case notDetermined
     case granted
     case denied
 }
 
 /// Error types for microphone operations.
-enum MicrophoneError: Error {
+enum MicrophoneError: Error, Sendable {
     case permissionDenied
     case engineStartFailed
 }
@@ -32,8 +32,8 @@ final class MicrophoneManager {
 
     // MARK: - Private State
 
-    private var audioEngine: AVAudioEngine?
-    private var audioBufferCallback: (([Float]) async -> Void)?
+    /// Audio capture helper runs outside MainActor to avoid concurrency issues with AVAudioEngine
+    private var captureHelper: AudioCaptureHelper?
 
     // MARK: - Initialization
 
@@ -86,55 +86,72 @@ final class MicrophoneManager {
     ///
     /// - Parameter bufferCallback: Called with audio samples (Float array) for each buffer
     /// - Throws: MicrophoneError if permission denied or engine fails to start
-    func start(bufferCallback: @escaping ([Float]) async -> Void) async throws {
+    func start(bufferCallback: @escaping @Sendable ([Float]) async -> Void) async throws {
         guard permissionStatus == .granted else {
             throw MicrophoneError.permissionDenied
         }
 
         guard !isCapturing else { return }
 
-        audioBufferCallback = bufferCallback
-        audioEngine = AVAudioEngine()
-
-        guard let audioEngine else { return }
-
-        let inputNode = audioEngine.inputNode
-        let format = inputNode.outputFormat(forBus: 0)
-
-        // Buffer size for VAD - 4096 samples is good balance of latency/efficiency
-        let bufferSize: AVAudioFrameCount = 4096
-
-        inputNode.installTap(onBus: 0, bufferSize: bufferSize, format: format) { [weak self] buffer, _ in
-            guard let self else { return }
-
-            // Convert AVAudioPCMBuffer to [Float]
-            guard let channelData = buffer.floatChannelData else { return }
-            let frameLength = Int(buffer.frameLength)
-            let samples = Array(UnsafeBufferPointer(start: channelData[0], count: frameLength))
-
-            // Process on main actor via Task
-            Task { @MainActor in
-                await self.audioBufferCallback?(samples)
-            }
-        }
-
-        audioEngine.prepare()
+        // Create helper outside of MainActor context
+        captureHelper = AudioCaptureHelper()
 
         do {
-            try audioEngine.start()
+            try captureHelper?.start(callback: bufferCallback)
             isCapturing = true
         } catch {
-            audioEngine.inputNode.removeTap(onBus: 0)
-            self.audioEngine = nil
+            captureHelper = nil
             throw MicrophoneError.engineStartFailed
         }
     }
 
     /// Stop audio capture and release resources.
     func stop() {
+        captureHelper?.stop()
+        captureHelper = nil
+        isCapturing = false
+    }
+}
+
+// MARK: - Audio Capture Helper
+
+/// Non-actor-isolated helper for AVAudioEngine operations.
+/// AVAudioEngine callbacks run on audio threads and cannot be in @MainActor context.
+private final class AudioCaptureHelper: @unchecked Sendable {
+    private var audioEngine: AVAudioEngine?
+    private let lock = NSLock()
+
+    func start(callback: @escaping @Sendable ([Float]) async -> Void) throws {
+        lock.lock()
+        defer { lock.unlock() }
+
+        audioEngine = AVAudioEngine()
+        guard let audioEngine else { return }
+
+        let inputNode = audioEngine.inputNode
+        let format = inputNode.outputFormat(forBus: 0)
+        let bufferSize: AVAudioFrameCount = 4096
+
+        inputNode.installTap(onBus: 0, bufferSize: bufferSize, format: format) { buffer, _ in
+            guard let channelData = buffer.floatChannelData else { return }
+            let frameLength = Int(buffer.frameLength)
+            let samples = Array(UnsafeBufferPointer(start: channelData[0], count: frameLength))
+
+            Task.detached {
+                await callback(samples)
+            }
+        }
+
+        audioEngine.prepare()
+        try audioEngine.start()
+    }
+
+    func stop() {
+        lock.lock()
+        defer { lock.unlock() }
+
         audioEngine?.inputNode.removeTap(onBus: 0)
         audioEngine?.stop()
         audioEngine = nil
-        isCapturing = false
     }
 }
