@@ -3,7 +3,7 @@ import Observation
 
 /// Centralized application state with UserDefaults persistence.
 ///
-/// Manages the enabled state and duck level for the Mute Bitch app.
+/// Manages the enabled state and duck level for VoiceDuck.
 /// Changes are automatically persisted to UserDefaults.
 @Observable
 final class AppState {

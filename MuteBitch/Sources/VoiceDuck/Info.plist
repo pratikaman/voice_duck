@@ -7,6 +7,6 @@
     <true/>
     <!-- Microphone access for speech detection -->
     <key>NSMicrophoneUsageDescription</key>
-    <string>MuteBitch needs microphone access to detect when someone is talking to you and automatically lower your Mac's volume.</string>
+    <string>VoiceDuck needs microphone access to detect when someone is talking to you and automatically lower your Mac's volume.</string>
 </dict>
 </plist>

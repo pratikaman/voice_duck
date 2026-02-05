@@ -73,7 +73,7 @@ struct MenuBarContentView: View {
 
             Divider()
 
-            Button("Quit Mute Bitch") {
+            Button("Quit VoiceDuck") {
                 NSApp.terminate(nil)
             }
             .keyboardShortcut("q", modifiers: .command)

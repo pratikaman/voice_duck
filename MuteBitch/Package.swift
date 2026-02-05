@@ -4,12 +4,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "MuteBitch",
+    name: "VoiceDuck",
     platforms: [
         .macOS(.v14)
     ],
     products: [
-        .executable(name: "MuteBitch", targets: ["MuteBitch"])
+        .executable(name: "VoiceDuck", targets: ["VoiceDuck"])
     ],
     dependencies: [
         .package(url: "https://github.com/orchetect/SettingsAccess", from: "2.1.0"),
@@ -18,13 +18,13 @@ let package = Package(
     ],
     targets: [
         .executableTarget(
-            name: "MuteBitch",
+            name: "VoiceDuck",
             dependencies: [
                 "SettingsAccess",
                 "ISSoundAdditions",
                 .product(name: "FluidAudio", package: "FluidAudio")
             ],
-            path: "Sources/MuteBitch",
+            path: "Sources/VoiceDuck",
             exclude: ["Info.plist"]
         )
     ]
