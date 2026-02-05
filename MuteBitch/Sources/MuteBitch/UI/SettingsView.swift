@@ -1,12 +1,14 @@
 import SwiftUI
+import AppKit
 
-/// Settings panel content for configuring duck level.
+/// Settings panel content for configuring duck level and showing status.
 ///
-/// Displays a slider for adjusting the volume level when speech is detected.
-/// The duck level is bound to AppState and persists via UserDefaults.
+/// Displays a slider for adjusting the volume level when speech is detected,
+/// microphone permission status, and live detection status.
 struct SettingsView: View {
     @Bindable var appState: AppState
     var volumeController: VolumeController
+    var speechDetector: SpeechDetector
 
     var body: some View {
         Form {
@@ -17,6 +19,28 @@ struct SettingsView: View {
                     Text("Volume will be reduced to this level when speech is detected")
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                }
+            }
+
+            // Microphone section
+            Section("Microphone") {
+                HStack {
+                    Text("Permission:")
+                    Spacer()
+                    Text(permissionStatusText)
+                        .foregroundStyle(permissionStatusColor)
+                }
+
+                if speechDetector.permissionStatus == .denied {
+                    Button("Open Privacy Settings") {
+                        openMicrophonePrivacySettings()
+                    }
+                } else if speechDetector.permissionStatus == .notDetermined {
+                    Button("Request Permission") {
+                        Task {
+                            _ = await speechDetector.requestPermission()
+                        }
+                    }
                 }
             }
 
@@ -39,8 +63,50 @@ struct SettingsView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+
+            // Status section
+            Section("Status") {
+                HStack {
+                    Text("Detection:")
+                    Spacer()
+                    Text(speechDetector.isRunning ? "Running" : "Stopped")
+                }
+                HStack {
+                    Text("Speech:")
+                    Spacer()
+                    Text(speechDetector.isSpeechDetected ? "Detected" : "None")
+                        .foregroundStyle(speechDetector.isSpeechDetected ? .green : .secondary)
+                }
+                HStack {
+                    Text("Volume:")
+                    Spacer()
+                    Text("\(Int(volumeController.currentVolume * 100))%")
+                }
+            }
         }
         .formStyle(.grouped)
-        .frame(width: 350, height: 220)
+        .frame(width: 350, height: 400)
+    }
+
+    private var permissionStatusText: String {
+        switch speechDetector.permissionStatus {
+        case .granted: return "Granted"
+        case .denied: return "Denied"
+        case .notDetermined: return "Not Requested"
+        }
+    }
+
+    private var permissionStatusColor: Color {
+        switch speechDetector.permissionStatus {
+        case .granted: return .green
+        case .denied: return .red
+        case .notDetermined: return .secondary
+        }
+    }
+
+    private func openMicrophonePrivacySettings() {
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone") {
+            NSWorkspace.shared.open(url)
+        }
     }
 }
