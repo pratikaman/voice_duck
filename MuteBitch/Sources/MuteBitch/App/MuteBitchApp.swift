@@ -18,8 +18,7 @@ struct MuteBitchApp: App {
         .menuBarExtraStyle(.window)
 
         Settings {
-            Text("Settings - Coming soon")
-                .frame(width: 300, height: 100)
+            SettingsView(appState: appState)
         }
     }
 }
