@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2025-02-05)
 ## Current Position
 
 Phase: 2 of 3 (Volume Control)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: In progress
-Last activity: 2026-02-05 - Completed 02-01-PLAN.md (VolumeController with fade algorithm)
+Last activity: 2026-02-05 - Completed 02-02-PLAN.md (Test Duck Integration)
 
-Progress: [███░░░░░░░] 43%
+Progress: [████░░░░░░] 57%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
-- Average duration: 2.3 min
-- Total execution time: 7 min
+- Total plans completed: 4
+- Average duration: 2.75 min
+- Total execution time: 11 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1 - App Shell | 2/2 | 5 min | 2.5 min |
-| 2 - Volume Control | 1/3 | 2 min | 2 min |
+| 2 - Volume Control | 2/3 | 6 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (2 min), 01-02 (3 min), 02-01 (2 min)
+- Last 5 plans: 01-01 (2 min), 01-02 (3 min), 02-01 (2 min), 02-02 (4 min)
 - Trend: Consistent
 
 *Updated after each plan completion*
@@ -51,6 +51,7 @@ Recent decisions affecting current work:
 - Task-based fade over Timer for Swift 6 concurrency safety
 - 30 FPS animation rate for smooth volume transitions
 - @MainActor isolation for audio controllers
+- Single VolumeController instance shared via @State in App
 
 ### Pending Todos
 
@@ -63,18 +64,19 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-05
-Stopped at: Completed 02-01-PLAN.md - VolumeController foundation
+Stopped at: Completed 02-02-PLAN.md - Test Duck Integration
 Resume file: None
 
 ## Phase 2 Progress
 
-Plan 1 of 3 complete:
+Plan 2 of 3 complete:
 1. [x] 02-01: VolumeController with fade algorithm
-2. [ ] 02-02: Speech detection (pending)
+2. [x] 02-02: Test Duck Integration (user verified)
 3. [ ] 02-03: Integration (pending)
 
-VolumeController API ready:
+VolumeController API ready and tested:
 - duck(to: Float) - fade to target volume
 - scheduleRestore() - debounced 3s restore
 - cancelRestore() - cancel pending restore
 - currentVolume, isDucked - observable state
+- Test Duck button verifies smooth fade behavior
