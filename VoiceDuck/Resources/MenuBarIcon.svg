@@ -1,0 +1,13 @@
+<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Simple duck silhouette facing right, head slightly down -->
+  <!-- Body -->
+  <ellipse cx="7" cy="11" rx="5" ry="4" fill="black"/>
+  <!-- Head -->
+  <circle cx="12" cy="7.5" r="3" fill="black"/>
+  <!-- Neck connection -->
+  <path d="M9 9 Q11 8.5 11 7.5 Q11 9 9.5 10.5 Z" fill="black"/>
+  <!-- Bill -->
+  <path d="M14.5 7.5 L17 6.5 L17 8.5 L14.5 8.5 Z" fill="black"/>
+  <!-- Eye (cutout) -->
+  <circle cx="12.5" cy="6.8" r="0.7" fill="white"/>
+</svg>

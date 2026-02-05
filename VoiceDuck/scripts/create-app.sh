@@ -46,9 +46,17 @@ cat > "$APP_NAME.app/Contents/Info.plist" << PLIST
     <string>VoiceDuck needs microphone access to detect when someone is talking to you and automatically lower your Mac's volume.</string>
     <key>NSHighResolutionCapable</key>
     <true/>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
 </dict>
 </plist>
 PLIST
+
+# Copy app icon
+if [ -f "Resources/AppIcon.icns" ]; then
+    cp "Resources/AppIcon.icns" "$APP_NAME.app/Contents/Resources/"
+    echo "✅ Added app icon"
+fi
 
 echo "✅ Created $APP_NAME.app"
 echo ""

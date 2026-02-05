@@ -1,0 +1,60 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Background gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4A90D9"/>
+      <stop offset="100%" style="stop-color:#2C5F99"/>
+    </linearGradient>
+    <!-- Duck body gradient (yellow) -->
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFE066"/>
+      <stop offset="100%" style="stop-color:#FFCC00"/>
+    </linearGradient>
+    <!-- Duck shadow -->
+    <linearGradient id="shadowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#E6B800"/>
+      <stop offset="100%" style="stop-color:#CC9900"/>
+    </linearGradient>
+    <!-- Bill gradient (orange) -->
+    <linearGradient id="billGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF9933"/>
+      <stop offset="100%" style="stop-color:#E67300"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background with rounded corners (macOS style) -->
+  <rect x="0" y="0" width="1024" height="1024" rx="228" ry="228" fill="url(#bgGrad)"/>
+
+  <!-- Water ripples at bottom -->
+  <ellipse cx="512" cy="820" rx="320" ry="40" fill="rgba(255,255,255,0.15)"/>
+  <ellipse cx="512" cy="780" rx="250" ry="25" fill="rgba(255,255,255,0.1)"/>
+
+  <!-- Duck body -->
+  <ellipse cx="420" cy="620" rx="260" ry="180" fill="url(#bodyGrad)"/>
+  <!-- Body shadow/depth -->
+  <ellipse cx="420" cy="680" rx="220" ry="100" fill="url(#shadowGrad)" opacity="0.3"/>
+
+  <!-- Duck wing detail -->
+  <path d="M280 580 Q350 620 280 700 Q380 660 380 580 Q340 560 280 580Z" fill="url(#shadowGrad)" opacity="0.4"/>
+
+  <!-- Neck -->
+  <path d="M550 520 Q620 480 640 400 Q660 480 620 560 Q580 580 550 560Z" fill="url(#bodyGrad)"/>
+
+  <!-- Duck head -->
+  <circle cx="660" cy="340" r="140" fill="url(#bodyGrad)"/>
+
+  <!-- Head highlight -->
+  <circle cx="620" cy="300" r="40" fill="rgba(255,255,255,0.3)"/>
+
+  <!-- Bill -->
+  <path d="M780 340 L900 300 Q920 340 900 380 L780 360 Q760 350 780 340Z" fill="url(#billGrad)"/>
+
+  <!-- Eye -->
+  <circle cx="700" cy="300" r="32" fill="#1A1A1A"/>
+  <circle cx="708" cy="292" r="12" fill="white"/>
+
+  <!-- Sound waves (indicating voice detection) -->
+  <path d="M180 300 Q140 350 180 400" stroke="rgba(255,255,255,0.6)" stroke-width="16" stroke-linecap="round" fill="none"/>
+  <path d="M130 260 Q70 350 130 440" stroke="rgba(255,255,255,0.4)" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <path d="M80 220 Q0 350 80 480" stroke="rgba(255,255,255,0.2)" stroke-width="12" stroke-linecap="round" fill="none"/>
+</svg>
