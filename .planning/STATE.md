@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2025-02-05)
 ## Current Position
 
 Phase: 1 of 3 (App Shell & Settings)
-Plan: 0 of 2 in current phase
-Status: Ready to plan
-Last activity: 2025-02-05 — Roadmap created
+Plan: 1 of 2 in current phase
+Status: In progress
+Last activity: 2026-02-05 — Completed 01-01-PLAN.md (App shell, menu bar, toggle)
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [█░░░░░░░░░] 14%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: -
-- Total execution time: 0 hours
+- Total plans completed: 1
+- Average duration: 2 min
+- Total execution time: 2 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 1 - App Shell | 1/2 | 2 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: -
-- Trend: -
+- Last 5 plans: 01-01 (2 min)
+- Trend: Starting
 
 *Updated after each plan completion*
 
@@ -42,7 +42,9 @@ Progress: [░░░░░░░░░░] 0%
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
-- None yet
+- Swift Package Manager over Xcode project for simpler builds
+- macOS 14+ target for @Observable support
+- SettingsAccess library for reliable settings scene access
 
 ### Pending Todos
 
@@ -50,10 +52,10 @@ None yet.
 
 ### Blockers/Concerns
 
-None yet.
+- Info.plist LSUIElement requires Xcode project wrapper for proper app bundle in production (acceptable for development)
 
 ## Session Continuity
 
-Last session: 2025-02-05
-Stopped at: Roadmap creation complete
+Last session: 2026-02-05
+Stopped at: Completed 01-01-PLAN.md
 Resume file: None
