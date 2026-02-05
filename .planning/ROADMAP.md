@@ -27,11 +27,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. User can click menu bar icon to toggle detection on/off
   3. User can open settings panel from menu bar
   4. User can adjust duck level via slider (slider saves preference)
-**Plans**: TBD (1-2 plans)
+**Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: App shell and menu bar integration
-- [ ] 01-02: Settings panel with duck level slider
+- [ ] 01-01-PLAN.md — App shell, menu bar integration, toggle, and state management
+- [ ] 01-02-PLAN.md — Settings panel with duck level slider
 
 ### Phase 2: Volume Control
 **Goal**: App can duck system volume smoothly and restore it reliably
@@ -71,6 +71,6 @@ Phases execute in numeric order: 1 -> 2 -> 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. App Shell & Settings | 0/2 | Not started | - |
+| 1. App Shell & Settings | 0/2 | Planned | - |
 | 2. Volume Control | 0/2 | Not started | - |
 | 3. Speech Detection | 0/3 | Not started | - |
