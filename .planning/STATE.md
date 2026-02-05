@@ -2,23 +2,23 @@
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2025-02-05)
+See: .planning/PROJECT.md (updated 2026-02-05)
 
 **Core value:** Hear people when they talk to you without removing headphones or manually adjusting volume
-**Current focus:** PROJECT COMPLETE
+**Current focus:** Planning next milestone
 
 ## Current Position
 
-Phase: 3 of 3 (Speech Detection) - COMPLETE
-Plan: 2 of 2 complete in Phase 3
-Status: PROJECT COMPLETE
-Last activity: 2026-02-05 - Completed 03-02-PLAN.md
+Phase: v1.0 complete, ready for next milestone
+Plan: Not started
+Status: Milestone shipped
+Last activity: 2026-02-05 — v1.0 milestone complete
 
-Progress: [██████████] 100%
+Progress: [██████████] 100% (v1.0)
 
 ## Performance Metrics
 
-**Velocity:**
+**v1.0 Velocity:**
 - Total plans completed: 6
 - Average duration: 3.2 min
 - Total execution time: 20 min
@@ -31,33 +31,11 @@ Progress: [██████████] 100%
 | 2 - Volume Control | 2/2 | 6 min | 3 min |
 | 3 - Speech Detection | 2/2 | 9 min | 4.5 min |
 
-**Recent Trend:**
-- Last 5 plans: 02-01 (2 min), 02-02 (4 min), 03-01 (4 min), 03-02 (5 min)
-- Trend: Consistent
-
-*Updated after each plan completion*
-
 ## Accumulated Context
 
 ### Decisions
 
-Decisions are logged in PROJECT.md Key Decisions table.
-All decisions affecting this project:
-
-- Swift Package Manager over Xcode project for simpler builds
-- macOS 14+ target for @Observable support
-- SettingsAccess library for reliable settings scene access
-- 5% slider increments for duck level granularity
-- Form with .formStyle(.grouped) for macOS settings appearance
-- Task-based fade over Timer for Swift 6 concurrency safety
-- 30 FPS animation rate for smooth volume transitions
-- @MainActor isolation for audio controllers
-- Single VolumeController instance shared via @State in App
-- FluidAudio for VAD (Silero model, Neural Engine optimized)
-- VAD threshold 0.5 as starting sensitivity
-- Info.plist excluded from SwiftPM resources (limitation)
-- Lifecycle management in MenuBarContentView via .task and .onChange
-- cancelRestore() on speech start for continuous speech handling
+All decisions logged in PROJECT.md Key Decisions table with outcomes.
 
 ### Pending Todos
 
@@ -70,48 +48,27 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-05
-Stopped at: PROJECT COMPLETE - All phases delivered
+Stopped at: v1.0 milestone complete
 Resume file: None
 
-## Project Complete
+## v1.0 Complete ✓
 
-All phases delivered:
+All 8 requirements shipped:
+- UI-01, UI-02, UI-03: Menu bar UI
+- VOL-01, VOL-02, VOL-03: Volume control
+- DET-01, DET-02: Speech detection
 
-### Phase 1: App Shell & Settings
-1. [x] 01-01: App shell, menu bar integration, toggle
-2. [x] 01-02: Settings panel with duck level slider
+**Archives:**
+- `.planning/milestones/v1.0-ROADMAP.md`
+- `.planning/milestones/v1.0-REQUIREMENTS.md`
+- `.planning/milestones/v1.0-MILESTONE-AUDIT.md`
 
-### Phase 2: Volume Control
-1. [x] 02-01: VolumeController with fade algorithm
-2. [x] 02-02: Test Duck Integration (user verified)
+## Next: v1.1 or v2.0
 
-### Phase 3: Speech Detection
-1. [x] 03-01: Speech Detection Foundation (FluidAudio, MicrophoneManager, SpeechDetector)
-2. [x] 03-02: Complete Integration (wiring, UI, user verified)
+Ready to start next milestone with `/gsd:new-milestone`.
 
-## What Was Built
-
-**Mute Bitch** - A macOS menu bar app that automatically ducks system volume when someone talks to you.
-
-**Core features:**
-- Menu bar presence with enable/disable toggle
-- Smooth volume fade transitions (not jarring jumps)
-- VAD-based speech detection (Silero model via FluidAudio)
-- Automatic 3-second debounced restore after speech stops
-- Configurable duck level (0-100%)
-- Microphone permission handling with graceful denial UI
-
-**Tech stack:**
-- Swift 6 with strict concurrency
-- SwiftUI with @Observable pattern
-- SwiftPM for dependency management
-- FluidAudio 0.12.0 for VAD
-- ISSoundAdditions for system volume control
-- SettingsAccess for settings window
-
-**To run:**
-```bash
-cd MuteBitch
-swift build
-.build/debug/MuteBitch
-```
+Candidate features for next milestone:
+- DET-03: Self-voice filtering (don't trigger on own voice)
+- DET-04: Music vocal filtering (don't trigger on songs)
+- SYS-01: Launch at login
+- SYS-02: Low CPU/battery optimization
